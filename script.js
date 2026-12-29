@@ -87,6 +87,18 @@
     })
   );
 
+  /* ----- trang web yêu thích ----- */
+  // Mỗi mục là một link, hoặc { title, note, url }. Không có title thì lấy tên miền.
+  const favorites = P.favorites.map((item) => {
+    const f = typeof item === "string" ? { url: item } : item;
+    let host = "";
+    try { host = new URL(toUrl(f.url)).hostname.replace(/^www\./, ""); } catch {}
+    // chỉ hiện tên miền ở dòng phụ khi đã có tên riêng, tránh lặp lại
+    return { ...f, host: f.title ? host : "", title: f.title || host || f.url };
+  });
+  const marks = favorites.length ? favorites.slice(0, 4).map((f) => f.title[0].toUpperCase()) : ["★", "♥", "✦", "↗"];
+  $("favs").append(...marks.map((mark) => el("i", { textContent: mark })));
+
   const toolIcon = (t) => {
     const icon = el("span", { className: "tool", textContent: t.short, title: t.name });
     icon.style.color = t.color;
@@ -169,9 +181,9 @@
       ];
     }],
     journal: ["Nhật ký", () => P.journal.map((j) => row(j.url, j.date, j.title))],
-    books: ["Sách đã đọc", () =>
-      P.books.length
-        ? P.books.map((b) => row(b.url, b.author, b.title, b.note))
+    favorites: ["Trang web yêu thích", () =>
+      favorites.length
+        ? favorites.map((f) => row(f.url, f.host, f.title, f.note))
         : [el("p", { textContent: "Danh sách đang được cập nhật." })]
     ],
     resources: ["Tài nguyên", () => P.resources.map((r) => row(r.url, "", r.title, r.desc))],

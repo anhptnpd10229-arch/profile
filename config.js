@@ -56,9 +56,11 @@ window.PROFILE = {
     { title: "Một hướng dẫn nhỏ", date: "2026", url: "", image: "" }
   ],
 
-  // Sách đã đọc: mỗi cuốn một dòng trong dấu [ ], ví dụ:
-  // { title: "Tên sách", author: "Tác giả", note: "Cảm nhận ngắn", url: "https://..." },
-  books: [],
+  // Trang web yêu thích: mỗi trang một dòng trong dấu [ ]. Chỉ cần dán link:
+  //   "example.com",
+  // hoặc ghi thêm tên và ghi chú:
+  //   { title: "Tên trang", note: "Vì sao mình thích", url: "https://..." },
+  favorites: [],
 
   resources: [
     { title: "Bộ tài nguyên UI", desc: "Mẫu giao diện, icon bạn muốn chia sẻ.", url: "" },
