@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Sửa 3 dòng dưới theo tên bạn: Facebook/Zalo đọc trực tiếp từ đây khi chia sẻ link -->
+  <title>Hồ sơ cá nhân</title>
+  <meta name="description" content="Trang hồ sơ cá nhân: dự án, kinh nghiệm và cách liên hệ.">
+  <meta property="og:title" content="Hồ sơ cá nhân">
+  <meta property="og:description" content="Dự án, kinh nghiệm và cách liên hệ.">
+  <meta property="og:type" content="profile">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <main class="frame">
+    <section class="card intro">
+      <header class="intro-top">
+        <span class="logo" id="logo"></span>
+        <span class="clock">
+          <span class="label" id="day"></span>
+          <time id="time">--:--</time>
+        </span>
+      </header>
+      <div class="intro-body">
+        <h1 id="headline"></h1>
+        <p class="tagline" id="tagline"></p>
+      </div>
+      <nav class="socials" id="socials" aria-label="Mạng xã hội"></nav>
+    </section>
+
+    <figure class="card photo" id="photo"></figure>
+
+    <div class="card status">
+      <span class="label">Trạng thái</span>
+      <span class="state"><i class="dot" id="dot"></i><span id="statusText"></span></span>
+      <button class="round" id="copyMail" type="button" title="Sao chép email" aria-label="Sao chép email">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
+      </button>
+    </div>
+
+    <button class="card theme" id="themeBtn" type="button">
+      <span class="theme-icon">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+      </span>
+      <span class="label" id="themeText"></span>
+    </button>
+
+    <button class="card link works" type="button" data-open="works">
+      <span class="label">Dự án</span>
+      <span class="title">Xem sản phẩm</span>
+      <span class="round go" aria-hidden="true"></span>
+    </button>
+
+    <button class="card link about" type="button" data-open="about">
+      <span class="label">Giới thiệu</span>
+      <span class="title">Về mình</span>
+      <span class="round go" aria-hidden="true"></span>
+    </button>
+
+    <button class="card link hello" type="button" data-open="contact">
+      <span class="label">Chào bạn <span class="wave">👋</span></span>
+      <span class="title">Cùng làm việc nhé</span>
+      <span class="round go" aria-hidden="true"></span>
+    </button>
+
+    <button class="card link journal" type="button" data-open="journal">
+      <span class="label">Nhật ký</span>
+      <span class="title">Ghi chép, hướng dẫn<br>&amp; quy trình</span>
+      <span class="thumbs" id="thumbs"></span>
+      <span class="round go top" aria-hidden="true"></span>
+    </button>
+
+    <button class="card link resources" type="button" data-open="resources">
+      <span class="label">Tài nguyên</span>
+      <span class="title">Đồ miễn phí<br>cho bạn</span>
+      <span class="stack" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="round go" aria-hidden="true"></span>
+    </button>
+
+    <button class="card link tools" type="button" data-open="tools">
+      <span class="label">Công cụ</span>
+      <span class="title">Bộ đồ nghề<br>hằng ngày</span>
+      <span class="marquee"><span class="track" id="track"></span></span>
+    </button>
+  </main>
+
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <header>
+      <h2 id="sheetTitle"></h2>
+      <button class="round" id="closeSheet" type="button" aria-label="Đóng">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="sheet-body" id="sheetBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
