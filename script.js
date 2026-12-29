@@ -169,6 +169,11 @@
       ];
     }],
     journal: ["Nhật ký", () => P.journal.map((j) => row(j.url, j.date, j.title))],
+    books: ["Sách đã đọc", () =>
+      P.books.length
+        ? P.books.map((b) => row(b.url, b.author, b.title, b.note))
+        : [el("p", { textContent: "Danh sách đang được cập nhật." })]
+    ],
     resources: ["Tài nguyên", () => P.resources.map((r) => row(r.url, "", r.title, r.desc))],
     tools: ["Công cụ", () => [chips(P.tools.map((t) => t.name))]]
   };

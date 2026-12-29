@@ -121,6 +121,7 @@ button.card:hover { transform: translateY(-3px); border-color: color-mix(in srgb
 .card:nth-child(8) { animation-delay: .35s; }
 .card:nth-child(9) { animation-delay: .4s; }
 .card:nth-child(10) { animation-delay: .45s; }
+.card:nth-child(11) { animation-delay: .5s; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.98); } }
 
 .label { font: 400 12px/1.4 var(--mono); letter-spacing: .04em; color: var(--muted); }
@@ -143,7 +144,7 @@ button.card:hover { transform: translateY(-3px); border-color: color-mix(in srgb
 .link:hover .go::before { transform: rotate(45deg); }
 
 /* ---------- giới thiệu ---------- */
-.intro, .photo, .hello, .journal, .resources, .tools { grid-column: 1 / -1; }
+.intro, .photo, .hello, .journal, .books, .resources, .tools { grid-column: 1 / -1; }
 
 .intro { min-height: 440px; justify-content: space-between; gap: 28px; padding: 26px; }
 .intro-top { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; }
@@ -216,7 +217,17 @@ a.chip:hover { background: var(--accent); color: var(--accent-ink); }
 @keyframes wave { 20%, 60% { transform: rotate(18deg); } 40%, 80% { transform: rotate(-10deg); } }
 
 /* ---------- hàng dưới ---------- */
-.journal, .resources, .tools { min-height: 230px; }
+.journal, .books, .resources, .tools { min-height: 230px; }
+
+.spines { position: absolute; left: 18px; bottom: 18px; display: flex; align-items: flex-end; gap: 5px; padding: 0 6px; border-bottom: 3px solid var(--line); }
+.spines i { width: 16px; height: 70px; border-radius: 4px 4px 1px 1px; background: #4a5058; transition: transform .35s; }
+.spines i:nth-child(2) { height: 84px; background: #c8f56a; }
+.spines i:nth-child(3) { height: 62px; background: #b9785a; }
+.spines i:nth-child(4) { height: 76px; background: #7d8a6b; }
+.spines i:nth-child(5) { height: 66px; background: #d9d6c8; }
+.spines i:nth-child(6) { height: 72px; background: #5d6f8f; transform-origin: bottom left; transform: rotate(-14deg); margin-left: 14px; }
+.books:hover .spines i:nth-child(2) { transform: translateY(-9px); }
+.books:hover .spines i:nth-child(4) { transform: translateY(-5px); }
 
 .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: auto; padding-top: 14px; }
 .thumbs i {
@@ -344,9 +355,8 @@ a.row:hover { border-color: var(--accent); }
   .photo { grid-column: 1 / 7; grid-row: span 4; }
   .status, .theme, .works, .about { grid-column: 7 / -1; }
   .hello { grid-column: 1 / -1; }
-  .journal { grid-column: 1 / -1; }
-  .resources { grid-column: 1 / 7; }
-  .tools { grid-column: 7 / -1; }
+  .journal, .resources { grid-column: 1 / 7; }
+  .books, .tools { grid-column: 7 / -1; }
 }
 
 /* ---------- máy tính: vừa khít một màn hình ---------- */
@@ -362,12 +372,20 @@ a.row:hover { border-color: var(--accent); }
   .theme     { grid-column: 10 / 13; grid-row: 2; }
   .works     { grid-column: 10 / 13; grid-row: 3; min-height: 0; }
   .about     { grid-column: 10 / 13; grid-row: 4; min-height: 0; }
-  .journal   { grid-column: 1 / 5;   grid-row: 5 / 7; min-height: 0; }
-  .resources { grid-column: 5 / 9;   grid-row: 5 / 7; min-height: 0; }
-  .tools     { grid-column: 9 / 13;  grid-row: 5 / 7; min-height: 0; }
+  .journal   { grid-column: 1 / 4;   grid-row: 5 / 7; min-height: 0; }
+  .books     { grid-column: 4 / 7;   grid-row: 5 / 7; min-height: 0; }
+  .resources { grid-column: 7 / 10;  grid-row: 5 / 7; min-height: 0; }
+  .tools     { grid-column: 10 / 13; grid-row: 5 / 7; min-height: 0; }
+  .stack { transform: scale(.85); transform-origin: bottom left; }
   .status, .theme, .works, .about, .hello { padding: 14px 16px; gap: 6px; }
   .works, .about, .hello { padding-right: 56px; }
   .title { margin-top: 4px; font-size: 16px; }
+}
+
+/* màn hình hẹp: hàng dưới có 4 ô, đẩy tiêu đề Nhật ký xuống dưới nút mũi tên */
+@media (min-width: 980px) and (max-width: 1180px) {
+  .journal .title { margin-top: 26px; }
+  .thumbs i { height: 58px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

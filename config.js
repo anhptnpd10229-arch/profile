@@ -56,6 +56,10 @@ window.PROFILE = {
     { title: "Một hướng dẫn nhỏ", date: "2026", url: "", image: "" }
   ],
 
+  // Sách đã đọc: mỗi cuốn một dòng trong dấu [ ], ví dụ:
+  // { title: "Tên sách", author: "Tác giả", note: "Cảm nhận ngắn", url: "https://..." },
+  books: [],
+
   resources: [
     { title: "Bộ tài nguyên UI", desc: "Mẫu giao diện, icon bạn muốn chia sẻ.", url: "" },
     { title: "Mã nguồn mẫu", desc: "Đoạn code hay dùng.", url: "" }
