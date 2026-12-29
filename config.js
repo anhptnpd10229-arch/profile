@@ -10,8 +10,10 @@ window.PROFILE = {
      Link dự án, bài viết, tài nguyên: dán vào url: "" ở các mục phía dưới. */
   socials: [
     { label: "Facebook", url: "https://www.facebook.com/profile.php?id=61587346710286" },
+    { label: "Instagram", url: "https://www.instagram.com/pn.4zh" },
     { label: "Zalo",     url: "" },
-    { label: "GitHub",   url: "" },
+    { label: "GitHub",   url: "https://github.com/anhptnpd10229-arch" },
+    { label: "Spotify",  url: "https://open.spotify.com/user/31i62x5vr25chwpq5ykx3zyxpmr4" },
     { label: "LinkedIn", url: "" },
     { label: "Behance",  url: "" },
     { label: "TikTok",   url: "" }
@@ -45,9 +47,7 @@ window.PROFILE = {
   skills: ["UI/UX", "HTML/CSS", "JavaScript", "3D", "WebAR"],
 
   works: [
-    { title: "Dự án số 1", tag: "Web app", desc: "Mô tả ngắn: giải quyết việc gì, bạn làm phần nào.", url: "" },
-    { title: "Dự án số 2", tag: "Game", desc: "Mô tả ngắn về dự án.", url: "" },
-    { title: "Dự án số 3", tag: "3D / AR", desc: "Mô tả ngắn về dự án.", url: "" }
+    { title: "Cảng quốc tế Nghi Sơn 3D", tag: "3D / Web", desc: "Mô hình 3D cảng VAS Port xem ngay trên trình duyệt, có bản đồ nhỏ và thông số cầu cảng.", url: "https://langchill.click/" }
   ],
 
   journal: [
