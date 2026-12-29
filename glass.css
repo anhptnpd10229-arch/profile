@@ -1,0 +1,117 @@
+/* Kính lỏng kiểu iOS, đè lên styles.css và scene.css. Phần vệt sáng và khúc xạ nằm ở glass.js */
+:root {
+  --line: rgba(255, 255, 255, .2);
+  /* viền bắt sáng: sáng ở góc trên trái và dưới phải, tối nhẹ phía trong */
+  --rim:
+    inset 1px 1px 1px -.5px rgba(255, 255, 255, .75),
+    inset -1px -1px 1px -.5px rgba(255, 255, 255, .45),
+    inset 0 0 12px rgba(255, 255, 255, .1),
+    inset 0 -6px 14px -8px rgba(255, 255, 255, .28);
+  --sheen: linear-gradient(160deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .05) 38%, rgba(255, 255, 255, .02) 62%, rgba(255, 255, 255, .13));
+  --spot: radial-gradient(90px circle at var(--mx, -200px) var(--my, -200px), rgba(255, 255, 255, .3), transparent);
+  --tint: rgba(20, 26, 44, .4);
+}
+
+/* ---------- tấm kính lớn nằm trên nền ---------- */
+body .profile, body:has(.scene.custom) .profile {
+  border-color: rgba(255, 255, 255, .16);
+  border-radius: 38px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, .14), transparent 30%, transparent 75%, rgba(255, 255, 255, .08)), rgba(20, 26, 44, .46);
+  -webkit-backdrop-filter: blur(12px) saturate(1.7);
+  backdrop-filter: var(--lens,) blur(9px) saturate(1.7);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .35), var(--rim);
+}
+/* bìa trong suốt để kính liền một tấm; ảnh bìa riêng (nếu có) vẫn hiện bình thường */
+body:has(.scene.custom) .cover { background: radial-gradient(60% 52% at 50% 48%, rgba(255, 192, 122, .3), transparent); }
+.profile :is(.tagline, .handle, footer) { color: #e9ecf5; }
+.profile :is(.tagline, .role, .greet, footer) { text-shadow: 0 1px 6px rgba(8, 12, 26, .55); }
+
+.round.music, .round.peek, .admin-open.round,
+.player-bar, .toast {
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: var(--spot), var(--sheen), var(--tint);
+  -webkit-backdrop-filter: blur(8px) saturate(1.7);
+  backdrop-filter: var(--lens,) blur(5px) saturate(1.7);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .28), var(--rim);
+}
+body .toast { color: #fff; }
+
+/* ---------- các mảnh kính nhỏ nằm trên tấm lớn ---------- */
+.status, .social, .links button, .row, .chip, .mini, .status .round, dialog .round, .links i, .action {
+  background: var(--spot), var(--sheen), rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .16), var(--rim);
+}
+.status { border-radius: 30px; }
+.links button { border-radius: 26px; }
+.links i { border-radius: 50%; border: 0; box-shadow: var(--rim); }
+.row { border-radius: 24px; }
+.featured { border-radius: 28px; border-color: rgba(255, 255, 255, .16); }
+.featured::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--rim); pointer-events: none; }
+.action { border-radius: 99px; background: var(--spot), var(--sheen), color-mix(in srgb, var(--accent) 78%, transparent); }
+
+/* rê vào thì sáng lên và phồng nhẹ, nhấn thì lún xuống */
+.round, .social, .links button, .action, .status { transition: transform .35s cubic-bezier(.3, 1.7, .5, 1), background-color .25s, color .25s, border-color .25s; }
+.round:hover, .status .round:hover, dialog .round:hover { background: var(--spot), var(--sheen), rgba(255, 255, 255, .2); color: #fff; transform: scale(1.1); }
+body .links button:hover, body:has(.scene.custom) .links button:hover { background: var(--spot), var(--sheen), rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .3); transform: scale(1.035); }
+a.social:hover { background: var(--sheen), color-mix(in srgb, var(--c) 70%, transparent); transform: scale(1.14); }
+.featured:hover { transform: scale(1.02); border-color: rgba(255, 255, 255, .4); }
+.action:hover { transform: scale(1.03); }
+body :is(.round, .social, .links button, .action):active { transform: scale(.94); }
+
+/* ---------- cửa sổ chi tiết ---------- */
+body dialog, body:has(.scene.custom) dialog {
+  border-color: rgba(255, 255, 255, .16);
+  border-radius: 34px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, .15), transparent 35%), rgba(24, 30, 50, .55);
+  -webkit-backdrop-filter: blur(24px) saturate(1.7);
+  backdrop-filter: blur(24px) saturate(1.7);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45), var(--rim);
+}
+body dialog.admin, body:has(.scene.custom) dialog.admin { background: rgba(24, 30, 50, .86); }
+body dialog::backdrop { background: rgba(8, 12, 26, .28); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.sheet-body p, .row span { color: #e3e7f2; }
+
+/* ---------- màn chào ---------- */
+.splash-text { padding: 14px 26px; border-radius: 99px; background: var(--sheen), rgba(255, 255, 255, .06); box-shadow: 0 12px 34px rgba(0, 0, 0, .25), var(--rim); }
+
+/* ---------- thanh nhạc ---------- */
+.player { border-color: rgba(255, 255, 255, .14); background: var(--sheen), var(--tint); -webkit-backdrop-filter: blur(12px) saturate(1.7); backdrop-filter: blur(10px) saturate(1.7); box-shadow: 0 18px 50px rgba(0, 0, 0, .32), var(--rim); }
+.player .player-play { background: var(--sheen), rgba(255, 255, 255, .16); box-shadow: var(--rim); }
+.player-video { border-radius: 24px; }
+/* màn hình ngang rộng: khung ngoài trong suốt, chỉ thanh bên phải là kính. Còn lại thì ngược lại */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .player { border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+}
+@media not all and (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .player-bar { border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+}
+
+/* ---------- con trỏ mèo (cursor.js); ô nhập chữ giữ con trỏ gõ chữ ---------- */
+.cat-cursor *:not(textarea, input:not([type="range"], [type="checkbox"])) { cursor: inherit !important; }
+
+/* máy đặt chế độ giảm trong suốt */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --tint: rgba(20, 26, 44, .95); }
+  body .profile, body:has(.scene.custom) .profile, body dialog, body:has(.scene.custom) dialog { background: #1a2236; }
+}
+
+/* điện thoại xoay ngang: thanh nhạc là một tấm liền như khi cầm dọc */
+@media (max-height: 500px) and (pointer: coarse) {
+  .player { border: 1px solid rgba(255, 255, 255, .14); background: var(--sheen), var(--tint); -webkit-backdrop-filter: blur(12px) saturate(1.7); backdrop-filter: blur(10px) saturate(1.7); box-shadow: 0 18px 50px rgba(0, 0, 0, .32), var(--rim); }
+  .player-bar { border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+}
+
+/* ---------- nút mở thế giới 3D ---------- */
+.world {
+  display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 12px 16px; text-align: left;
+  border: 1px solid rgba(255, 255, 255, .16); border-radius: 28px;
+  background: var(--spot), var(--sheen), linear-gradient(100deg, rgba(74, 150, 226, .5), rgba(150, 92, 220, .42));
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .16), var(--rim);
+  transition: transform .35s cubic-bezier(.3, 1.7, .5, 1), border-color .25s;
+}
+.world:hover { transform: scale(1.025); border-color: rgba(255, 255, 255, .45); }
+.world:active { transform: scale(.97); }
+.world i { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .14); box-shadow: var(--rim); font-size: 20px; font-style: normal; }
+.world strong { display: block; font-weight: 600; }
+.world small { display: block; font-size: 13px; color: #e9ecf5; }

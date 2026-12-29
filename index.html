@@ -11,93 +11,58 @@
   <meta property="og:type" content="profile">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
+  <link rel="stylesheet" href="scene.css">
+  <link rel="stylesheet" href="glass.css">
 </head>
 <body>
-  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <!-- nền: cảnh đồng cỏ 3D (scene3d.js), có thể thay bằng ảnh/video của bạn -->
+  <div class="scene" id="scene" aria-hidden="true"></div>
 
-  <main class="frame">
-    <section class="card intro">
-      <header class="intro-top">
-        <span class="logo" id="logo"></span>
-        <span class="clock">
-          <span class="label" id="day"></span>
-          <time id="time">--:--</time>
-        </span>
-      </header>
-      <div class="intro-body">
-        <h1 id="headline"></h1>
-        <p class="tagline" id="tagline"></p>
+  <button class="splash" id="splash" type="button">
+    <span class="splash-mark">✦</span>
+    <span class="splash-text">Bấm để vào</span>
+  </button>
+
+  <button class="round music" id="musicBtn" type="button" hidden aria-label="Bật hoặc tắt nhạc">♪</button>
+
+  <button class="round peek" id="peekBtn" type="button" title="Ẩn thẻ để ngắm cảnh" aria-label="Ẩn hoặc hiện thẻ">👁</button>
+
+  <main class="profile" id="card">
+    <div class="cover" id="cover"></div>
+    <div class="body">
+      <div class="avatar" id="avatar"></div>
+      <h1><span id="name"></span><span class="badge" aria-hidden="true">✦</span></h1>
+      <p class="handle" id="handle"></p>
+      <p class="role" id="role"></p>
+      <p class="tagline" id="tagline"></p>
+
+      <div class="status">
+        <i class="dot" id="dot"></i>
+        <span id="statusText"></span>
+        <button class="round" id="copyMail" type="button" title="Sao chép email" aria-label="Sao chép email">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
+        </button>
       </div>
+
       <nav class="socials" id="socials" aria-label="Mạng xã hội"></nav>
-    </section>
 
-    <figure class="card photo" id="photo"></figure>
+      <a class="featured" id="featured" target="_blank" rel="noopener" hidden></a>
 
-    <div class="card status">
-      <span class="label">Trạng thái</span>
-      <span class="state"><i class="dot" id="dot"></i><span id="statusText"></span></span>
-      <button class="round" id="copyMail" type="button" title="Sao chép email" aria-label="Sao chép email">
-        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
-      </button>
+      <a class="world" id="world" hidden><i>🏝️</i><span><strong>Khám phá thế giới 3D</strong><small>Kéo để ngắm các đảo bay</small></span></a>
+
+      <div class="links">
+        <button type="button" data-open="works"><i>🚀</i>Dự án</button>
+        <button type="button" data-open="about"><i>👤</i>Về mình</button>
+        <button type="button" data-open="favorites"><i>💖</i>Web mình thích</button>
+        <button type="button" data-open="journal"><i>📝</i>Nhật ký</button>
+        <button type="button" data-open="resources"><i>🎁</i>Tài nguyên</button>
+        <button type="button" data-open="contact"><i>✉️</i>Liên hệ</button>
+      </div>
+
+      <footer><span id="location"></span><time id="time">--:--</time></footer>
     </div>
-
-    <button class="card theme" id="themeBtn" type="button">
-      <span class="theme-icon">
-        <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
-      </span>
-      <span class="label" id="themeText"></span>
-    </button>
-
-    <button class="card link works" type="button" data-open="works">
-      <span class="label">Dự án</span>
-      <span class="title">Xem sản phẩm</span>
-      <span class="round go" aria-hidden="true"></span>
-    </button>
-
-    <button class="card link about" type="button" data-open="about">
-      <span class="label">Giới thiệu</span>
-      <span class="title">Về mình</span>
-      <span class="round go" aria-hidden="true"></span>
-    </button>
-
-    <button class="card link hello" type="button" data-open="contact">
-      <span class="label">Chào bạn <span class="wave">👋</span></span>
-      <span class="title">Cùng làm việc nhé</span>
-      <span class="round go" aria-hidden="true"></span>
-    </button>
-
-    <button class="card link journal" type="button" data-open="journal">
-      <span class="label">Nhật ký</span>
-      <span class="title">Ghi chép, hướng dẫn<br>&amp; quy trình</span>
-      <span class="thumbs" id="thumbs"></span>
-      <span class="round go top" aria-hidden="true"></span>
-    </button>
-
-    <button class="card link favorites" type="button" data-open="favorites">
-      <span class="label">Yêu thích</span>
-      <span class="title">Trang web<br>mình thích</span>
-      <span class="favs" id="favs" aria-hidden="true"></span>
-      <span class="round go" aria-hidden="true"></span>
-    </button>
-
-    <button class="card link resources" type="button" data-open="resources">
-      <span class="label">Tài nguyên</span>
-      <span class="title">Đồ miễn phí<br>cho bạn</span>
-      <span class="stack" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="round go" aria-hidden="true"></span>
-    </button>
-
-    <button class="card link tools" type="button" data-open="tools">
-      <span class="label">Công cụ</span>
-      <span class="title">Bộ đồ nghề<br>hằng ngày</span>
-      <span class="marquee"><span class="track" id="track"></span></span>
-    </button>
   </main>
 
   <dialog id="sheet" aria-labelledby="sheetTitle">
@@ -113,6 +78,15 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="config.js"></script>
+  <script src="player.js"></script>
   <script src="script.js"></script>
+  <script src="sea.js"></script>
+  <script src="effects.js"></script>
+  <script src="kitten.js"></script>
+  <script src="glass.js"></script>
+  <script src="cursor.js"></script>
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+  <!-- có ảnh/video nền riêng thì không cần dựng cảnh 3D -->
+  <script type="module">if (!window.PROFILE.background) import("./scene3d.js");</script>
 </body>
 </html>

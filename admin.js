@@ -18,6 +18,15 @@
   // [khóa, nhãn, kiểu]
   const GENERAL = [
     ["name", "Tên hiển thị"],
+    ["handle", "Biệt danh dưới tên, dạng @ten (không bắt buộc)"],
+    ["cover", "Link ảnh bìa thẻ (để trống thì dùng nền màu)"],
+    ["background", "Link ảnh hoặc video nền .mp4 (để trống thì dùng cảnh đồng cỏ)"],
+    ["modelCats", "File mẫu 3D hai chú mèo (.glb), ví dụ models/meo.glb"],
+    ["modelHouse", "File mẫu 3D ngôi nhà (.glb, để trống thì dùng nhà dựng sẵn)"],
+    ["horizon", "Đường chân trời của nền, từ 0 đến 1 (để trống thì không vẽ thuyền và hải đăng)"],
+    ["world", "Trang thế giới 3D (để trống thì ẩn nút)"],
+    ["playlist", "Link danh sách nhạc YouTube (để trống thì không hiện thanh nhạc)"],
+    ["music", "Link nhạc nền .mp3 (để trống thì không có nhạc)"],
     ["initials", "Chữ trên logo"],
     ["roles", "Vai trò (cách nhau bằng dấu phẩy)", "csv"],
     ["tagline", "Câu giới thiệu", "area"],
@@ -36,7 +45,7 @@
   const LISTS = [
     ["socials", "Mạng xã hội", [["label", "Tên nút"], ["url", "Link"]]],
     ["favorites", "Trang web mình thích", [["url", "Link"], ["title", "Tên trang (không bắt buộc)"], ["note", "Ghi chú"]]],
-    ["works", "Dự án", [["title", "Tên dự án"], ["tag", "Loại"], ["desc", "Mô tả", "area"], ["url", "Link"]]],
+    ["works", "Dự án", [["title", "Tên dự án"], ["tag", "Loại"], ["desc", "Mô tả", "area"], ["url", "Link"], ["image", "Link ảnh bìa (mục đầu tiên hiện thành ô nổi bật)"]]],
     ["experience", "Kinh nghiệm", [["time", "Thời gian"], ["role", "Vị trí"], ["place", "Nơi làm"]]],
     ["journal", "Nhật ký", [["title", "Tiêu đề"], ["date", "Thời gian"], ["url", "Link"], ["image", "Link ảnh bìa (không bắt buộc)"]]],
     ["resources", "Tài nguyên", [["title", "Tên"], ["desc", "Mô tả"], ["url", "Link"]]],

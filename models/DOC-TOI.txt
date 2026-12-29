@@ -1,0 +1,2 @@
+Đặt file mẫu 3D (.glb) vào đây, ví dụ meo.glb,
+rồi khai báo tên file ở config.js hoặc trong bảng ?admin.

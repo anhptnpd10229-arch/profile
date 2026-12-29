@@ -39,6 +39,15 @@ window.PROFILE = {
   ],
   "name": "Tên Bạn",
   "initials": "TB",
+  "handle": "",
+  "cover": "",
+  "background": "assets/nen.mp4",
+  "horizon": "0.282",
+  "world": "the-gioi/",
+  "music": "assets/nen.mp4",
+  "playlist": "https://www.youtube.com/watch?v=qHOb_WogkaY&list=RDqHOb_WogkaY&start_radio=1",
+  "modelCats": "",
+  "modelHouse": "",
   "roles": [
     "Designer",
     "Developer"
@@ -80,7 +89,8 @@ window.PROFILE = {
       "title": "Cảng quốc tế Nghi Sơn 3D",
       "tag": "3D / Web",
       "desc": "Mô hình 3D cảng VAS Port xem ngay trên trình duyệt, có bản đồ nhỏ và thông số cầu cảng.",
-      "url": "https://langchill.click/"
+      "url": "https://langchill.click/",
+      "image": "assets/work-langchill.jpg"
     }
   ],
   "journal": [

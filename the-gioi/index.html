@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thế giới đảo bay 3D</title>
+  <meta name="description" content="Kéo để ngắm thế giới đảo bay 3D ngay trong trình duyệt.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../glass.css">
+  <link rel="stylesheet" href="xem.css">
+</head>
+<body>
+  <canvas id="view" tabindex="0" aria-label="Thế giới 3D, kéo để xoay"></canvas>
+
+  <div class="top">
+    <a class="kinh nut" href="../">← Hồ sơ</a>
+    <button class="kinh nut" id="spin" type="button" aria-pressed="true">Tự xoay</button>
+  </div>
+
+  <p class="kinh hint" id="hint"></p>
+  <nav class="places" id="places" aria-label="Bay tới từng đảo"></nav>
+
+  <div class="load" id="load" role="status">
+    <strong>Thế giới đảo bay</strong>
+    <div class="bar"><i id="fill"></i></div>
+    <span id="loadText">Đang tải…</span>
+  </div>
+
+  <script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/":"../vendor/addons/"}}</script>
+  <script type="module" src="xem.js"></script>
+  <script src="../cursor.js"></script>
+</body>
+</html>
