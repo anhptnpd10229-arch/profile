@@ -399,3 +399,37 @@ a.row:hover { border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }
 }
+
+/* ---------- bảng chỉnh sửa (?admin) ---------- */
+dialog.admin { width: min(720px, calc(100% - 20px)); max-height: calc(100dvh - 32px); }
+.admin .sheet-body { grid-template-columns: minmax(0, 1fr); }
+.admin footer { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--line); }
+.admin footer[hidden] { display: none; }
+.admin footer p { flex: 1 1 180px; font-size: 13px; }
+.admin .error { color: #e2574c; }
+.admin details { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); }
+.admin summary { cursor: pointer; font: 500 13px var(--mono); text-transform: uppercase; }
+.admin .fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.admin details > .fields { margin-top: 12px; }
+.admin .item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; border-radius: 12px; background: var(--card-2); }
+.admin .item-tools { display: flex; justify-content: flex-end; gap: 6px; }
+.admin ol { padding-left: 20px; color: var(--muted); font-size: 14px; }
+.field { display: grid; gap: 5px; font: 400 12px var(--mono); color: var(--muted); }
+.field.check { display: flex; align-items: center; gap: 8px; }
+.field input:not([type="checkbox"]), .field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font: 400 14px var(--sans);
+}
+.field textarea { resize: vertical; }
+.field input[type="color"] { width: 64px !important; height: 40px; padding: 4px !important; }
+.mini { padding: 6px 11px; border-radius: 9px; border: 1px solid var(--line); background: var(--card-2); font: 400 12px var(--mono); }
+.action { cursor: pointer; }
+.action:disabled { opacity: .5; cursor: wait; }
+.preview { width: 120px; height: 160px; object-fit: cover; border-radius: 12px; }
+.preview[hidden] { display: none; }
+.admin-open { position: fixed; right: 16px; bottom: 16px; z-index: 5; }

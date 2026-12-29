@@ -105,7 +105,7 @@
     return icon;
   };
   // Lặp danh sách cho đủ dài rồi nhân đôi để dải icon chạy liền mạch
-  const half = Array.from({ length: Math.max(1, Math.ceil(8 / P.tools.length)) }, () => P.tools).flat();
+  const half = P.tools.length ? Array.from({ length: Math.ceil(8 / P.tools.length) }, () => P.tools).flat() : [];
   $("track").append(...[...half, ...half].map(toolIcon));
 
   /* ----- đồng hồ ----- */
@@ -165,9 +165,9 @@
     works: ["Dự án", () => P.works.map((w) => row(w.url, w.tag, w.title, w.desc))],
     about: ["Về mình", () => [
       ...P.about.map((text) => el("p", { textContent: text })),
-      el("h3", { textContent: "Kinh nghiệm" }),
+      P.experience.length > 0 && el("h3", { textContent: "Kinh nghiệm" }),
       ...P.experience.map((x) => row("", x.time, x.role, x.place)),
-      el("h3", { textContent: "Kỹ năng" }),
+      P.skills.length > 0 && el("h3", { textContent: "Kỹ năng" }),
       chips(P.skills)
     ]],
     contact: ["Liên hệ", () => {
@@ -202,6 +202,11 @@
   });
   $("closeSheet").addEventListener("click", () => sheet.close());
   sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+
+  /* ----- bảng chỉnh sửa: chỉ nạp khi địa chỉ có ?admin ----- */
+  if (new URLSearchParams(location.search).has("admin")) {
+    document.body.append(el("script", { src: "admin.js" }));
+  }
 
   /* ----- ánh sáng theo con trỏ ----- */
   document.querySelectorAll(".card").forEach((card) => {
